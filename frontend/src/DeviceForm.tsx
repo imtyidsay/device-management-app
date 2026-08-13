@@ -59,17 +59,18 @@ export default function DeviceForm({ editingDevice, onSubmit, onCancelEdit }: Pr
   }
 
   return (
-    <form className="device-form" onSubmit={handleSubmit}>
-      <h2>{isEditing ? `機器編集: ${editingDevice.name}` : "機器登録"}</h2>
-
+    <form className="drawer-form" onSubmit={handleSubmit}>
       <div className="form-row">
-        <label htmlFor="name">機器名 *</label>
+        <label htmlFor="name">
+          機器名<span className="required">*</span>
+        </label>
         <input
           id="name"
           type="text"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           disabled={submitting}
+          autoFocus
         />
       </div>
 
