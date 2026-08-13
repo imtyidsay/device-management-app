@@ -1,33 +1,88 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
+  --paper: #eef1ef;
+  --surface: #ffffff;
+  --surface-hover: #f3f6f4;
+  --ink: #12191a;
+  --ink-muted: #5b6664;
+  --ink-faint: #8b9694;
+  --border: #dde3e0;
+  --border-strong: #c7cfcb;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --accent: #1f6f5c;
+  --accent-strong: #164f41;
+  --accent-soft: #dcede7;
+  --accent-ink: #f4faf8;
 
-  font: 18px/145% var(--sans);
+  --danger: #a23b22;
+  --danger-strong: #7e2e1a;
+  --danger-soft: #fbe4dc;
+
+  --status-available-ink: #146356;
+  --status-available-bg: #d9f0e8;
+  --status-inuse-ink: #8a5a00;
+  --status-inuse-bg: #fbedd3;
+  --status-maintenance-ink: #a23b22;
+  --status-maintenance-bg: #fbe4dc;
+  --status-retired-ink: #5b6664;
+  --status-retired-bg: #e6e9e8;
+
+  --font-display: "Shippori Antique B1", "Hiragino Mincho ProN", serif;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-drawer: -12px 0 32px rgba(18, 25, 26, 0.12);
+  --shadow-card: 0 1px 2px rgba(18, 25, 26, 0.04);
+
+  font: 16px/1.65 var(--font-body);
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
   @media (max-width: 1024px) {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
+    --paper: #101615;
+    --surface: #1a2220;
+    --surface-hover: #212b28;
+    --ink: #eef3f1;
+    --ink-muted: #a9b6b1;
+    --ink-faint: #71827d;
+    --border: #2b3634;
+    --border-strong: #3a4744;
+
+    --accent: #4fbfa2;
+    --accent-strong: #6fd4ba;
+    --accent-soft: rgba(79, 191, 162, 0.16);
+    --accent-ink: #0c1a16;
+
+    --danger: #e0997e;
+    --danger-strong: #f0b39c;
+    --danger-soft: rgba(224, 122, 95, 0.16);
+
+    --status-available-ink: #7fd9bf;
+    --status-available-bg: rgba(79, 191, 162, 0.16);
+    --status-inuse-ink: #f0c674;
+    --status-inuse-bg: rgba(240, 198, 116, 0.16);
+    --status-maintenance-ink: #f0967c;
+    --status-maintenance-bg: rgba(240, 150, 124, 0.16);
+    --status-retired-ink: #a9b6b1;
+    --status-retired-bg: rgba(169, 182, 177, 0.14);
+
+    --shadow-drawer: -12px 0 32px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2);
   }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -35,12 +90,39 @@ body {
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
 }
 
 p {
   margin: 0;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
